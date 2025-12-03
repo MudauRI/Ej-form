@@ -17,90 +17,51 @@
             --dark-pink: #9c1d4f;
             --light-pink: #d63384;
             --white: #ffffff;
-            --black: #0a0a0a;
-            --gray: #1a1a1a;
-            --light-gray: #2a2a2a;
-            --accent: #ff4081;
+            --black: #121212;
+            --gray: #2a2a2a;
+            --light-gray: #f5f5f5;
         }
 
         body {
             background-color: var(--black);
             color: var(--white);
             line-height: 1.6;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
         }
 
         /* Header Styles */
         header {
-            background: linear-gradient(to right, var(--black), var(--gray));
-            padding: 1rem 2rem;
+            background-color: var(--black);
+            padding: 1.2rem 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 2px solid var(--dark-pink);
+            border-bottom: 3px solid var(--dark-pink);
             position: sticky;
             top: 0;
-            z-index: 1000;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-        }
-
-        .logo-container {
-            display: flex;
-            align-items: center;
-            gap: 12px;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
         }
 
         .logo {
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, var(--dark-pink), var(--light-pink));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 1.5rem;
-            color: var(--white);
-            box-shadow: 0 4px 8px rgba(156, 29, 79, 0.4);
-        }
-
-        .logo-text h1 {
-            font-size: 1.8rem;
-            background: linear-gradient(to right, var(--light-pink), var(--accent));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-        }
-
-        .logo-text p {
-            font-size: 0.8rem;
-            color: #aaa;
-            letter-spacing: 1px;
-        }
-
-        /* Form Type Selector */
-        .form-selector-container {
             display: flex;
             align-items: center;
             gap: 10px;
         }
 
-        .form-indicator {
-            background-color: var(--dark-pink);
-            color: var(--white);
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 5px;
+        .logo i {
+            color: var(--light-pink);
+            font-size: 2rem;
         }
 
-        .form-type-dropdown {
+        .logo h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(to right, var(--light-pink), var(--white));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .form-type-selector {
             position: relative;
         }
 
@@ -114,241 +75,135 @@
             font-weight: 600;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
         }
 
         .form-type-btn:hover {
             background-color: var(--light-pink);
             transform: translateY(-2px);
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
         }
 
-        .dropdown-content {
+        .form-type-dropdown {
             position: absolute;
             top: 100%;
             right: 0;
             background-color: var(--gray);
-            border-radius: 8px;
-            padding: 0.8rem 0;
-            margin-top: 10px;
-            min-width: 220px;
+            border-radius: 4px;
+            padding: 0.5rem 0;
+            margin-top: 5px;
+            min-width: 200px;
             display: none;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
             z-index: 10;
-            border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        .dropdown-content.active {
+        .form-type-dropdown.active {
             display: block;
-            animation: slideDown 0.3s ease;
         }
 
-        @keyframes slideDown {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .dropdown-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 0.9rem 1.5rem;
+        .form-type-dropdown a {
+            display: block;
+            padding: 0.8rem 1.2rem;
             color: var(--white);
             text-decoration: none;
             transition: all 0.2s ease;
-            border-left: 3px solid transparent;
         }
 
-        .dropdown-item:hover {
-            background-color: rgba(214, 51, 132, 0.2);
-            border-left-color: var(--light-pink);
-            padding-left: 1.8rem;
-        }
-
-        .dropdown-item i {
-            width: 20px;
-            color: var(--light-pink);
+        .form-type-dropdown a:hover {
+            background-color: var(--dark-pink);
+            padding-left: 1.5rem;
         }
 
         /* Main Container */
-        .main-container {
-            flex: 1;
-            max-width: 1200px;
+        .container {
+            max-width: 1000px;
             margin: 2rem auto;
             padding: 0 1.5rem;
-            width: 100%;
         }
 
-        .welcome-section {
-            text-align: center;
-            margin-bottom: 2.5rem;
-            padding: 2rem;
-            background-color: rgba(26, 26, 26, 0.7);
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .welcome-section h2 {
-            font-size: 2.2rem;
-            margin-bottom: 0.5rem;
-            color: var(--white);
-        }
-
-        .welcome-section p {
-            color: #ccc;
-            max-width: 700px;
-            margin: 0 auto;
-            font-size: 1.1rem;
-        }
-
-        .highlight {
-            color: var(--light-pink);
-            font-weight: bold;
-        }
-
-        /* Form Container */
         .form-container {
             background-color: var(--gray);
-            border-radius: 12px;
+            border-radius: 8px;
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            margin-bottom: 3rem;
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
         }
 
         /* Form Navigation */
-        .form-progress {
+        .form-nav {
             display: flex;
             background-color: var(--black);
             border-bottom: 2px solid var(--dark-pink);
-            position: relative;
         }
 
-        .progress-bar {
-            position: absolute;
-            height: 3px;
-            background-color: var(--light-pink);
-            bottom: -2px;
-            left: 0;
-            width: 33.33%;
-            transition: all 0.4s ease;
-        }
-
-        .progress-step {
+        .form-nav-item {
             flex: 1;
             text-align: center;
-            padding: 1.5rem 0;
+            padding: 1.2rem 0;
             cursor: pointer;
             transition: all 0.3s ease;
             position: relative;
             font-weight: 600;
-            color: #888;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
+            color: #aaa;
         }
 
-        .progress-step:hover {
-            background-color: rgba(156, 29, 79, 0.1);
-            color: #ccc;
-        }
-
-        .progress-step.active {
+        .form-nav-item:hover {
+            background-color: rgba(156, 29, 79, 0.2);
             color: var(--white);
-            background-color: rgba(156, 29, 79, 0.15);
         }
 
-        .step-number {
-            width: 35px;
-            height: 35px;
-            border-radius: 50%;
-            background-color: var(--light-gray);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.9rem;
-            transition: all 0.3s ease;
+        .form-nav-item.active {
+            color: var(--white);
+            background-color: rgba(156, 29, 79, 0.3);
         }
 
-        .progress-step.active .step-number {
+        .form-nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
             background-color: var(--light-pink);
-            color: var(--white);
-            transform: scale(1.1);
-        }
-
-        .progress-step.completed .step-number {
-            background-color: var(--dark-pink);
-            color: var(--white);
-        }
-
-        .progress-step.completed .step-number::after {
-            content: "✓";
         }
 
         /* Form Sections */
         .form-section {
-            padding: 2.5rem 3rem;
+            padding: 2.5rem;
             display: none;
-            animation: fadeIn 0.5s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
         }
 
         .form-section.active {
             display: block;
+            animation: fadeIn 0.5s ease;
         }
 
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .section-title {
             font-size: 1.8rem;
+            margin-bottom: 1.5rem;
             color: var(--light-pink);
-        }
-
-        .section-subtitle {
-            color: #ccc;
-            font-size: 1rem;
-        }
-
-        /* Form Grid */
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-
-        @media (max-width: 768px) {
-            .form-grid {
-                grid-template-columns: 1fr;
-            }
+            padding-bottom: 0.7rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .form-group {
-            margin-bottom: 1.2rem;
+            margin-bottom: 1.5rem;
         }
 
-        .form-group.full-width {
-            grid-column: span 2;
+        .form-row {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
         }
 
-        @media (max-width: 768px) {
-            .form-group.full-width {
-                grid-column: span 1;
-            }
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
         }
 
         label {
@@ -356,20 +211,14 @@
             margin-bottom: 0.5rem;
             font-weight: 600;
             color: #ddd;
-            font-size: 0.95rem;
-        }
-
-        .required::after {
-            content: " *";
-            color: var(--light-pink);
         }
 
         input, select, textarea {
             width: 100%;
             padding: 0.9rem 1rem;
-            background-color: rgba(255, 255, 255, 0.07);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 6px;
+            background-color: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
             color: var(--white);
             font-size: 1rem;
             transition: all 0.3s ease;
@@ -378,101 +227,69 @@
         input:focus, select:focus, textarea:focus {
             outline: none;
             border-color: var(--light-pink);
-            box-shadow: 0 0 0 3px rgba(214, 51, 132, 0.2);
-            background-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 0 2px rgba(214, 51, 132, 0.2);
         }
 
-        input:hover, select:hover, textarea:hover {
-            border-color: rgba(255, 255, 255, 0.3);
+        .gap {
+            height: 2rem;
+            border-left: 3px dashed var(--dark-pink);
+            margin: 2rem 0 2rem 2rem;
+            opacity: 0.7;
         }
 
-        /* Section Gap */
-        .section-gap {
-            height: 40px;
+        .payment-methods {
             display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 2rem 0;
-            position: relative;
-        }
-
-        .gap-line {
-            width: 80%;
-            height: 2px;
-            background: linear-gradient(to right, transparent, var(--dark-pink), transparent);
-            position: relative;
-        }
-
-        .gap-icon {
-            position: absolute;
-            background-color: var(--gray);
-            padding: 0 15px;
-            color: var(--light-pink);
-        }
-
-        /* Payment Methods */
-        .payment-options {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
             gap: 1.5rem;
-            margin: 2rem 0;
+            margin-top: 1rem;
         }
 
-        .payment-option {
+        .payment-method {
+            flex: 1;
             border: 2px solid rgba(255, 255, 255, 0.1);
-            border-radius: 8px;
+            border-radius: 6px;
             padding: 1.5rem;
             text-align: center;
             cursor: pointer;
             transition: all 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
         }
 
-        .payment-option:hover {
+        .payment-method:hover {
             border-color: var(--light-pink);
             background-color: rgba(214, 51, 132, 0.05);
-            transform: translateY(-3px);
         }
 
-        .payment-option.selected {
+        .payment-method i {
+            font-size: 2.5rem;
+            margin-bottom: 0.8rem;
+            color: #aaa;
+        }
+
+        .payment-method.active {
             border-color: var(--light-pink);
             background-color: rgba(214, 51, 132, 0.1);
-            box-shadow: 0 5px 15px rgba(156, 29, 79, 0.2);
         }
 
-        .payment-icon {
-            font-size: 2.2rem;
-            color: #aaa;
-            margin-bottom: 0.5rem;
-        }
-
-        .payment-option.selected .payment-icon {
+        .payment-method.active i {
             color: var(--light-pink);
         }
 
         /* Form Buttons */
-        .form-actions {
+        .form-buttons {
             display: flex;
             justify-content: space-between;
-            margin-top: 3rem;
+            margin-top: 2.5rem;
             padding-top: 1.5rem;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .btn {
-            padding: 0.9rem 2.2rem;
-            border-radius: 6px;
+            padding: 0.9rem 2rem;
+            border-radius: 4px;
             border: none;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
             font-size: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
         }
 
         .btn-prev {
@@ -483,561 +300,487 @@
 
         .btn-prev:hover {
             background-color: rgba(255, 255, 255, 0.1);
-            border-color: var(--light-pink);
         }
 
         .btn-next, .btn-submit {
-            background: linear-gradient(to right, var(--dark-pink), var(--light-pink));
+            background-color: var(--dark-pink);
             color: var(--white);
-            box-shadow: 0 4px 12px rgba(156, 29, 79, 0.4);
         }
 
         .btn-next:hover, .btn-submit:hover {
+            background-color: var(--light-pink);
             transform: translateY(-2px);
-            box-shadow: 0 6px 18px rgba(156, 29, 79, 0.5);
-        }
-
-        .btn-next:active, .btn-submit:active {
-            transform: translateY(0);
+            box-shadow: 0 5px 15px rgba(156, 29, 79, 0.4);
         }
 
         /* Footer */
         footer {
             background-color: var(--black);
-            padding: 2.5rem 0 1.5rem;
-            margin-top: auto;
-            border-top: 2px solid var(--dark-pink);
+            padding: 2.5rem 0;
+            margin-top: 3rem;
+            border-top: 3px solid var(--dark-pink);
         }
 
         .footer-content {
-            max-width: 1200px;
+            max-width: 1000px;
             margin: 0 auto;
             padding: 0 1.5rem;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
-        .footer-section h3 {
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
             color: var(--light-pink);
-            margin-bottom: 1.2rem;
-            font-size: 1.2rem;
         }
 
         .footer-links {
-            list-style: none;
-        }
-
-        .footer-links li {
-            margin-bottom: 0.7rem;
+            display: flex;
+            gap: 2rem;
         }
 
         .footer-links a {
             color: #aaa;
             text-decoration: none;
             transition: color 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 8px;
         }
 
         .footer-links a:hover {
             color: var(--light-pink);
-            transform: translateX(5px);
         }
 
-        .footer-bottom {
-            text-align: center;
-            margin-top: 2.5rem;
-            padding-top: 1.5rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        .copyright {
             color: #777;
             font-size: 0.9rem;
         }
 
-        .social-icons {
-            display: flex;
-            gap: 1rem;
-            margin-top: 1rem;
-        }
-
-        .social-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background-color: var(--gray);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #aaa;
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .social-icon:hover {
-            background-color: var(--light-pink);
-            color: var(--white);
-            transform: translateY(-3px);
-        }
-
         /* Responsive Design */
         @media (max-width: 768px) {
-            header {
-                flex-direction: column;
-                gap: 1rem;
-                padding: 1rem;
-            }
-            
-            .form-selector-container {
-                width: 100%;
-                justify-content: space-between;
-            }
-            
-            .form-section {
-                padding: 1.5rem;
-            }
-            
-            .section-header {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 0.5rem;
-            }
-            
-            .form-actions {
+            .form-row {
                 flex-direction: column;
                 gap: 1rem;
             }
             
-            .form-actions .btn {
-                width: 100%;
-                justify-content: center;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .progress-step {
-                font-size: 0.8rem;
-                padding: 1rem 0;
+            .payment-methods {
+                flex-direction: column;
             }
             
-            .step-number {
-                width: 30px;
-                height: 30px;
-                font-size: 0.8rem;
+            .footer-content {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
             }
             
-            .welcome-section h2 {
-                font-size: 1.8rem;
+            .form-nav {
+                flex-direction: column;
             }
         }
     </style>
 </head>
 <body>
-    <!-- Header -->
+    <!-- Header with Form Type Selector -->
     <header>
-        <div class="logo-container">
-            <div class="logo">EJ</div>
-            <div class="logo-text">
-                <h1>eJuuZ</h1>
-                <p>ONBOARDING PORTAL</p>
-            </div>
+        <div class="logo">
+            <i class="fas fa-user-plus"></i>
+            <h1>eJuuZ Registration</h1>
         </div>
-        
-        <div class="form-selector-container">
-            <div class="form-indicator">
+        <div class="form-type-selector">
+            <button class="form-type-btn" id="formTypeBtn">
                 <i class="fas fa-file-alt"></i>
-                <span>Business Form</span>
-            </div>
-            
-            <div class="form-type-dropdown">
-                <button class="form-type-btn" id="formTypeBtn">
-                    <i class="fas fa-exchange-alt"></i>
-                    Switch Form
-                    <i class="fas fa-chevron-down"></i>
-                </button>
-                <div class="dropdown-content" id="dropdownContent">
-                    <a href="#" class="dropdown-item" data-form="business">
-                        <i class="fas fa-briefcase"></i>
-                        Business Registration
-                    </a>
-                    <a href="#" class="dropdown-item" data-form="ngo">
-                        <i class="fas fa-hands-helping"></i>
-                        NGO Registration
-                    </a>
-                    <a href="#" class="dropdown-item" data-form="driver">
-                        <i class="fas fa-truck"></i>
-                        Driver Registration
-                    </a>
-                </div>
+                Business Form
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="form-type-dropdown" id="formTypeDropdown">
+                <a href="#" data-form-type="business">Business Registration</a>
+                <a href="#" data-form-type="ngo">NGO Registration</a>
+                <a href="#" data-form-type="driver">Driver Registration</a>
             </div>
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="main-container">
-        <div class="welcome-section">
-            <h2>Welcome to <span class="highlight">eJuuZ</span> Onboarding</h2>
-            <p>Complete your registration in three simple steps. Please fill in all required fields accurately to ensure smooth processing of your application.</p>
-        </div>
-
-        <!-- Form Progress -->
+    <!-- Main Form Container -->
+    <div class="container">
         <div class="form-container">
-            <div class="form-progress">
-                <div class="progress-bar" id="progressBar"></div>
-                <div class="progress-step active" data-step="1">
-                    <div class="step-number">1</div>
-                    <span>Personal Details</span>
+            <!-- Form Navigation -->
+            <div class="form-nav">
+                <div class="form-nav-item active" data-section="personal">
+                    <i class="fas fa-user-circle"></i> Personal Information
                 </div>
-                <div class="progress-step" data-step="2">
-                    <div class="step-number">2</div>
-                    <span>Business Information</span>
+                <div class="form-nav-item" data-section="business">
+                    <i class="fas fa-building"></i> Business Details
                 </div>
-                <div class="progress-step" data-step="3">
-                    <div class="step-number">3</div>
-                    <span>Payment & Finish</span>
+                <div class="form-nav-item" data-section="payment">
+                    <i class="fas fa-credit-card"></i> Payment Details
                 </div>
             </div>
 
-            <!-- Registration Form -->
+            <!-- Form Sections -->
             <form id="registrationForm">
-                <!-- Step 1: Personal Information -->
-                <div class="form-section active" id="step1">
-                    <div class="section-header">
-                        <div>
-                            <h2 class="section-title">Personal Information</h2>
-                            <p class="section-subtitle">Please provide your personal details for verification</p>
-                        </div>
-                        <div class="form-indicator">
-                            <i class="fas fa-user"></i>
-                            Step 1 of 3
-                        </div>
-                    </div>
-
-                    <div class="form-grid">
+                <!-- Personal Information Section -->
+                <div class="form-section active" id="personal-section">
+                    <h2 class="section-title">Personal Information</h2>
+                    
+                    <div class="form-row">
                         <div class="form-group">
-                            <label for="firstName" class="required">First Name</label>
+                            <label for="firstName">First Name *</label>
                             <input type="text" id="firstName" required>
                         </div>
                         <div class="form-group">
-                            <label for="lastName" class="required">Last Name</label>
+                            <label for="lastName">Last Name *</label>
                             <input type="text" id="lastName" required>
                         </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    
+                    <div class="form-row">
                         <div class="form-group">
-                            <label for="email" class="required">Email Address</label>
-                            <input type="email" id="email" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="phone" class="required">Phone Number</label>
+                            <label for="phone">Phone Number *</label>
                             <input type="tel" id="phone" required>
                         </div>
                         <div class="form-group">
-                            <label for="dob" class="required">Date of Birth</label>
+                            <label for="dob">Date of Birth *</label>
                             <input type="date" id="dob" required>
                         </div>
-                        <div class="form-group">
-                            <label for="nationality">Nationality</label>
-                            <select id="nationality">
-                                <option value="">Select Nationality</option>
-                                <option value="us">United States</option>
-                                <option value="uk">United Kingdom</option>
-                                <option value="ca">Canada</option>
-                                <option value="ng">Nigeria</option>
-                                <option value="gh">Ghana</option>
-                                <option value="za">South Africa</option>
-                                <option value="ke">Kenya</option>
-                            </select>
-                        </div>
-                        <div class="form-group full-width">
-                            <label for="address" class="required">Residential Address</label>
-                            <textarea id="address" rows="3" required></textarea>
-                        </div>
                     </div>
-
-                    <div class="section-gap">
-                        <div class="gap-line"></div>
-                        <div class="gap-icon">
-                            <i class="fas fa-arrow-down"></i>
-                        </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Residential Address *</label>
+                        <textarea id="address" rows="3" required></textarea>
                     </div>
-
-                    <div class="form-actions">
-                        <div></div>
-                        <button type="button" class="btn btn-next" data-next="2">
-                            Next: Business Information
-                            <i class="fas fa-arrow-right"></i>
-                        </button>
+                    
+                    <div class="gap"></div>
+                    
+                    <div class="form-buttons">
+                        <div></div> <!-- Empty div for spacing -->
+                        <button type="button" class="btn btn-next" data-next="business">Next: Business Details <i class="fas fa-arrow-right"></i></button>
                     </div>
                 </div>
 
-                <!-- Step 2: Business Information -->
-                <div class="form-section" id="step2">
-                    <div class="section-header">
-                        <div>
-                            <h2 class="section-title">Business Information</h2>
-                            <p class="section-subtitle">Tell us about your business or organization</p>
-                        </div>
-                        <div class="form-indicator">
-                            <i class="fas fa-building"></i>
-                            Step 2 of 3
-                        </div>
+                <!-- Business Details Section -->
+                <div class="form-section" id="business-section">
+                    <h2 class="section-title">Business Details</h2>
+                    
+                    <div class="form-group">
+                        <label for="businessName">Business/Organization Name *</label>
+                        <input type="text" id="businessName" required>
                     </div>
-
-                    <div class="form-grid">
-                        <div class="form-group full-width">
-                            <label for="businessName" class="required">Business/Organization Name</label>
-                            <input type="text" id="businessName" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="businessType" class="required">Business Type</label>
-                            <select id="businessType" required>
-                                <option value="">Select Type</option>
-                                <option value="sole">Sole Proprietorship</option>
-                                <option value="partnership">Partnership</option>
-                                <option value="llc">Limited Liability Company</option>
-                                <option value="corporation">Corporation</option>
-                                <option value="nonprofit">Non-Profit Organization</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="industry">Industry</label>
-                            <select id="industry">
-                                <option value="">Select Industry</option>
-                                <option value="tech">Technology</option>
-                                <option value="retail">Retail</option>
-                                <option value="healthcare">Healthcare</option>
-                                <option value="finance">Finance</option>
-                                <option value="education">Education</option>
-                                <option value="transport">Transportation</option>
-                                <option value="other">Other</option>
-                            </select>
-                        </div>
+                    
+                    <div class="form-group">
+                        <label for="businessType">Type of Business/Organization *</label>
+                        <select id="businessType" required>
+                            <option value="">Select Type</option>
+                            <option value="sole">Sole Proprietorship</option>
+                            <option value="partnership">Partnership</option>
+                            <option value="llc">Limited Liability Company</option>
+                            <option value="corporation">Corporation</option>
+                            <option value="ngo">Non-Profit Organization</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-row">
                         <div class="form-group">
                             <label for="regNumber">Registration Number</label>
                             <input type="text" id="regNumber">
                         </div>
                         <div class="form-group">
-                            <label for="taxId">Tax ID / VAT Number</label>
+                            <label for="taxId">Tax ID Number</label>
                             <input type="text" id="taxId">
                         </div>
-                        <div class="form-group full-width">
-                            <label for="businessAddress" class="required">Business Address</label>
-                            <textarea id="businessAddress" rows="3" required></textarea>
-                        </div>
-                        <div class="form-group full-width">
-                            <label for="businessDesc">Business Description</label>
-                            <textarea id="businessDesc" rows="4" placeholder="Describe your business activities, products, or services..."></textarea>
-                        </div>
                     </div>
-
-                    <div class="section-gap">
-                        <div class="gap-line"></div>
-                        <div class="gap-icon">
-                            <i class="fas fa-arrow-down"></i>
-                        </div>
+                    
+                    <div class="form-group">
+                        <label for="businessAddress">Business Address *</label>
+                        <textarea id="businessAddress" rows="3" required></textarea>
                     </div>
-
-                    <div class="form-actions">
-                        <button type="button" class="btn btn-prev" data-prev="1">
-                            <i class="fas fa-arrow-left"></i>
-                            Previous
-                        </button>
-                        <button type="button" class="btn btn-next" data-next="3">
-                            Next: Payment Details
-                            <i class="fas fa-arrow-right"></i>
-                        </button>
+                    
+                    <div class="form-group">
+                        <label for="businessDesc">Business Description</label>
+                        <textarea id="businessDesc" rows="4" placeholder="Briefly describe your business/organization activities..."></textarea>
+                    </div>
+                    
+                    <div class="gap"></div>
+                    
+                    <div class="form-buttons">
+                        <button type="button" class="btn btn-prev" data-prev="personal"><i class="fas fa-arrow-left"></i> Previous</button>
+                        <button type="button" class="btn btn-next" data-next="payment">Next: Payment Details <i class="fas fa-arrow-right"></i></button>
                     </div>
                 </div>
 
-                <!-- Step 3: Payment Details -->
-                <div class="form-section" id="step3">
-                    <div class="section-header">
-                        <div>
-                            <h2 class="section-title">Payment Details</h2>
-                            <p class="section-subtitle">Select your plan and payment method</p>
-                        </div>
-                        <div class="form-indicator">
-                            <i class="fas fa-credit-card"></i>
-                            Step 3 of 3
-                        </div>
-                    </div>
-
-                    <div class="form-grid">
+                <!-- Payment Details Section -->
+                <div class="form-section" id="payment-section">
+                    <h2 class="section-title">Payment Details & Methods</h2>
+                    
+                    <div class="form-row">
                         <div class="form-group">
-                            <label for="plan" class="required">Subscription Plan</label>
+                            <label for="plan">Select Plan *</label>
                             <select id="plan" required>
-                                <option value="">Select a Plan</option>
+                                <option value="">Choose a plan</option>
                                 <option value="basic">Basic - $29/month</option>
-                                <option value="professional">Professional - $79/month</option>
+                                <option value="pro">Professional - $79/month</option>
                                 <option value="enterprise">Enterprise - $199/month</option>
                                 <option value="custom">Custom Plan - Contact Sales</option>
                             </select>
                         </div>
                         <div class="form-group">
-                            <label for="billingCycle" class="required">Billing Cycle</label>
+                            <label for="billingCycle">Billing Cycle *</label>
                             <select id="billingCycle" required>
-                                <option value="">Select Cycle</option>
+                                <option value="">Select billing cycle</option>
                                 <option value="monthly">Monthly</option>
                                 <option value="quarterly">Quarterly (Save 10%)</option>
-                                <option value="annual">Annual (Save 20%)</option>
+                                <option value="yearly">Yearly (Save 20%)</option>
                             </select>
                         </div>
                     </div>
-
+                    
                     <div class="form-group">
-                        <label class="required">Payment Method</label>
-                        <div class="payment-options">
-                            <div class="payment-option selected" data-method="card">
-                                <i class="fas fa-credit-card payment-icon"></i>
+                        <label>Payment Method *</label>
+                        <div class="payment-methods">
+                            <div class="payment-method active" data-method="credit">
+                                <i class="fas fa-credit-card"></i>
                                 <h3>Credit/Debit Card</h3>
-                                <p>Pay with Visa, Mastercard, etc.</p>
+                                <p>Visa, Mastercard, American Express</p>
                             </div>
-                            <div class="payment-option" data-method="paypal">
-                                <i class="fab fa-paypal payment-icon"></i>
+                            <div class="payment-method" data-method="paypal">
+                                <i class="fab fa-paypal"></i>
                                 <h3>PayPal</h3>
-                                <p>Secure online payments</p>
+                                <p>Pay with your PayPal account</p>
                             </div>
-                            <div class="payment-option" data-method="bank">
-                                <i class="fas fa-university payment-icon"></i>
+                            <div class="payment-method" data-method="bank">
+                                <i class="fas fa-university"></i>
                                 <h3>Bank Transfer</h3>
                                 <p>Direct bank transfer</p>
                             </div>
-                            <div class="payment-option" data-method="crypto">
-                                <i class="fas fa-coins payment-icon"></i>
-                                <h3>Cryptocurrency</h3>
-                                <p>Bitcoin, Ethereum, etc.</p>
-                            </div>
                         </div>
                     </div>
-
-                    <div class="form-grid" id="cardDetails">
+                    
+                    <div class="form-row" id="creditCardDetails">
                         <div class="form-group">
-                            <label for="cardNumber" class="required">Card Number</label>
+                            <label for="cardNumber">Card Number *</label>
                             <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456">
                         </div>
                         <div class="form-group">
-                            <label for="cardExpiry" class="required">Expiry Date</label>
+                            <label for="cardExpiry">Expiry Date *</label>
                             <input type="text" id="cardExpiry" placeholder="MM/YY">
                         </div>
                         <div class="form-group">
-                            <label for="cardCvc" class="required">CVC</label>
-                            <input type="text" id="cardCvc" placeholder="123">
-                        </div>
-                        <div class="form-group">
-                            <label for="cardName" class="required">Name on Card</label>
-                            <input type="text" id="cardName" placeholder="John Doe">
+                            <label for="cardCVC">CVC *</label>
+                            <input type="text" id="cardCVC" placeholder="123">
                         </div>
                     </div>
-
+                    
                     <div class="form-group">
                         <label for="terms">
                             <input type="checkbox" id="terms" required>
                             I agree to the <a href="#" style="color: var(--light-pink);">Terms and Conditions</a> and <a href="#" style="color: var(--light-pink);">Privacy Policy</a> *
                         </label>
                     </div>
-
-                    <div class="form-actions">
-                        <button type="button" class="btn btn-prev" data-prev="2">
-                            <i class="fas fa-arrow-left"></i>
-                            Previous
-                        </button>
-                        <button type="submit" class="btn btn-submit">
-                            <i class="fas fa-check-circle"></i>
-                            Complete Registration
-                        </button>
+                    
+                    <div class="form-buttons">
+                        <button type="button" class="btn btn-prev" data-prev="business"><i class="fas fa-arrow-left"></i> Previous</button>
+                        <button type="submit" class="btn btn-submit">Complete Registration <i class="fas fa-check-circle"></i></button>
                     </div>
                 </div>
             </form>
         </div>
-    </main>
+    </div>
 
     <!-- Footer -->
     <footer>
         <div class="footer-content">
-            <div class="footer-section">
-                <h3>eJuuZ Onboarding</h3>
-                <p>Streamlining the registration process for businesses, NGOs, and drivers across Africa.</p>
-                <div class="social-icons">
-                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
-                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
-                </div>
+            <div class="footer-logo">eJuuZ</div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Us</a>
+                <a href="#">Support</a>
             </div>
-            
-            <div class="footer-section">
-                <h3>Quick Links</h3>
-                <ul class="footer-links">
-                    <li><a href="#"><i class="fas fa-chevron-right"></i> Home</a></li>
-                    <li><a href="#"><i class="fas fa-chevron-right"></i> About Us</a></li>
-                    <li><a href="#"><i class="fas fa-chevron-right"></i> Services</a></li>
-                    <li><a href="#"><i class="fas fa-chevron-right"></i> Contact</a></li>
-                </ul>
+            <div class="copyright">
+                &copy; 2023 eJuuZ Registration Portal. All rights reserved.
             </div>
-            
-            <div class="footer-section">
-                <h3>Registration Forms</h3>
-                <ul class="footer-links">
-                    <li><a href="#"><i class="fas fa-file-alt"></i> Business Registration</a></li>
-                    <li><a href="#"><i class="fas fa-hands-helping"></i> NGO Registration</a></li>
-                    <li><a href="#"><i class="fas fa-truck"></i> Driver Registration</a></li>
-                    <li><a href="#"><i class="fas fa-question-circle"></i> Help Center</a></li>
-                </ul>
-            </div>
-            
-            <div class="footer-section">
-                <h3>Contact Info</h3>
-                <ul class="footer-links">
-                    <li><a href="#"><i class="fas fa-envelope"></i> support@ejuuz.com</a></li>
-                    <li><a href="#"><i class="fas fa-phone"></i> +234 800 000 0000</a></li>
-                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</a></li>
-                </ul>
-            </div>
-        </div>
-        
-        <div class="footer-bottom">
-            <p>&copy; 2023 eJuuZ Onboarding Portal. All rights reserved. | Designed with <i class="fas fa-heart" style="color: var(--light-pink);"></i> for Africa</p>
         </div>
     </footer>
 
     <script>
         // DOM Elements
         const formTypeBtn = document.getElementById('formTypeBtn');
-        const dropdownContent = document.getElementById('dropdownContent');
-        const progressSteps = document.querySelectorAll('.progress-step');
+        const formTypeDropdown = document.getElementById('formTypeDropdown');
+        const formNavItems = document.querySelectorAll('.form-nav-item');
         const formSections = document.querySelectorAll('.form-section');
-        const progressBar = document.getElementById('progressBar');
         const nextButtons = document.querySelectorAll('.btn-next');
         const prevButtons = document.querySelectorAll('.btn-prev');
-        const paymentOptions = document.querySelectorAll('.payment-option');
+        const paymentMethods = document.querySelectorAll('.payment-method');
         const registrationForm = document.getElementById('registrationForm');
-        const cardDetails = document.getElementById('cardDetails');
-        const formIndicator = document.querySelector('.form-indicator span');
+        const creditCardDetails = document.getElementById('creditCardDetails');
         
-        // Current step tracking
-        let currentStep = 1;
-        const totalSteps = 3;
-        
-        // Toggle dropdown menu
-        formTypeBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            dropdownContent.classList.toggle('active');
+        // Form Type Selector
+        formTypeBtn.addEventListener('click', () => {
+            formTypeDropdown.classList.toggle('active');
         });
         
         // Close dropdown when clicking outside
         document.addEventListener('click', (e) => {
-            if (!formTypeBtn.contains(e.target) && !dropdownContent.contains(e.target)) {
-                dropdownContent.classList.remove('active');
+            if (!formTypeBtn.contains(e.target) && !formTypeDropdown.contains(e.target)) {
+                formTypeDropdown.classList.remove('active');
             }
         });
         
         // Form type selection
-        document.querySelectorAll('.dropdown-item').forEach(item => {
-            item.addEventListener('click', (e) => {
+        document.querySelectorAll('.form-type-dropdown a').forEach(link => {
+            link.addEventListener('click', (e) => {
                 e.preventDefault();
-                const formType = e.currentTarget.getAttribute('data-form');
+                const formType = e.target.getAttribute('data-form-type');
                 
-                // Update form type indicator
+                // Update button text
                 let formTypeText = '';
                 switch(formType) {
                     case 'business':
                         formTypeText = 'Business Form';
+                        break;
+                    case 'ngo':
+                        formTypeText = 'NGO Form';
+                        break;
+                    case 'driver':
+                        formTypeText = 'Drivers Form';
+                        break;
+                }
+                
+                formTypeBtn.innerHTML = `<i class="fas fa-file-alt"></i> ${formTypeText} <i class="fas fa-chevron-down"></i>`;
+                
+                // Show notification about form type change
+                alert(`Form type changed to ${formTypeText}. Form fields would adjust accordingly in a full implementation.`);
+                
+                // Close dropdown
+                formTypeDropdown.classList.remove('active');
+            });
+        });
+        
+        // Form Navigation
+        formNavItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const targetSection = item.getAttribute('data-section');
+                
+                // Update active nav item
+                formNavItems.forEach(navItem => navItem.classList.remove('active'));
+                item.classList.add('active');
+                
+                // Show target section
+                formSections.forEach(section => {
+                    section.classList.remove('active');
+                    if (section.id === `${targetSection}-section`) {
+                        section.classList.add('active');
+                    }
+                });
+            });
+        });
+        
+        // Next Button Navigation
+        nextButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const nextSection = button.getAttribute('data-next');
+                
+                // Update active nav item
+                formNavItems.forEach(navItem => navItem.classList.remove('active'));
+                document.querySelector(`.form-nav-item[data-section="${nextSection}"]`).classList.add('active');
+                
+                // Show next section
+                formSections.forEach(section => {
+                    section.classList.remove('active');
+                    if (section.id === `${nextSection}-section`) {
+                        section.classList.add('active');
+                    }
+                });
+                
+                // Scroll to top of form section
+                document.querySelector('.form-container').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+        
+        // Previous Button Navigation
+        prevButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const prevSection = button.getAttribute('data-prev');
+                
+                // Update active nav item
+                formNavItems.forEach(navItem => navItem.classList.remove('active'));
+                document.querySelector(`.form-nav-item[data-section="${prevSection}"]`).classList.add('active');
+                
+                // Show previous section
+                formSections.forEach(section => {
+                    section.classList.remove('active');
+                    if (section.id === `${prevSection}-section`) {
+                        section.classList.add('active');
+                    }
+                });
+                
+                // Scroll to top of form section
+                document.querySelector('.form-container').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+        
+        // Payment Method Selection
+        paymentMethods.forEach(method => {
+            method.addEventListener('click', () => {
+                paymentMethods.forEach(m => m.classList.remove('active'));
+                method.classList.add('active');
+                
+                const paymentType = method.getAttribute('data-method');
+                
+                // Show/hide credit card details based on selection
+                if (paymentType === 'credit') {
+                    creditCardDetails.style.display = 'flex';
+                } else {
+                    creditCardDetails.style.display = 'none';
+                }
+                
+                // For responsive design
+                if (window.innerWidth <= 768) {
+                    creditCardDetails.style.display = 'block';
+                }
+            });
+        });
+        
+        // Form Submission
+        registrationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // In a real implementation, you would validate and submit the form data
+            // Here we just show a success message
+            alert('Registration submitted successfully! In a real implementation, this data would be sent to the server.');
+            
+            // Reset form (optional)
+            // registrationForm.reset();
+            
+            // Go back to first section
+            formNavItems.forEach(navItem => navItem.classList.remove('active'));
+            document.querySelector('.form-nav-item[data-section="personal"]').classList.add('active');
+            
+            formSections.forEach(section => {
+                section.classList.remove('active');
+                if (section.id === 'personal-section') {
+                    section.classList.add('active');
+                }
+            });
+        });
+        
+        // Responsive adjustments for payment methods
+        function adjustPaymentMethods() {
+            if (window.innerWidth <= 768) {
+                creditCardDetails.style.display = 'block';
+            } else {
+                const activeMethod = document.querySelector('.payment-method.active').getAttribute('data-method');
+                creditCardDetails.style.display = activeMethod === 'credit' ? 'flex' : 'none';
+            }
+        }
+        
+        // Initial call and window resize listener
+        adjustPaymentMethods();
+        window.addEventListener('resize', adjustPaymentMethods);
+    </script>
+</body>
+</html>
